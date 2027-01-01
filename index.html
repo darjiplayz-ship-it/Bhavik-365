@@ -173,6 +173,7 @@ async function setupPushNotifications(){
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
   pushMessaging=firebase.messaging();
   pushRegistration=await navigator.serviceWorker.register('./sw.js');
+  try{await pushMessaging.deleteToken();}catch(e){console.warn('Old token cleanup:',e);}
   const token=await pushMessaging.getToken({vapidKey:PUBLIC_VAPID_KEY,serviceWorkerRegistration:pushRegistration});
   if(!token)throw new Error('Firebase did not return a device token.');
   document.getElementById('pushToken').value=token;document.getElementById('pushTokenWrap').style.display='block';
