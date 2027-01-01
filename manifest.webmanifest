@@ -1,0 +1,17 @@
+{
+  "name": "365 Growth \u2014 My 2027 Journey",
+  "short_name": "365 Growth",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0f13",
+  "theme_color": "#111318",
+  "description": "Personal goals, habits, reflections and daily reminders for 2027.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

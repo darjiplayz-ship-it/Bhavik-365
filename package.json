@@ -1,0 +1,1 @@
+{"name":"365-growth-push-sender","private":true,"type":"module","scripts":{"send":"node send-push.mjs"},"dependencies":{"google-auth-library":"^9.15.1"}}
