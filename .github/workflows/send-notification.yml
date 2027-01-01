@@ -1,0 +1,31 @@
+
+name: 365 Growth daily push reminders
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *'
+    - cron: '30 8 * * *'
+    - cron: '0 15 * * *'
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Send reminder
+        run: npm run send
+        env:
+          FCM_TOKEN: ${{ secrets.FCM_TOKEN }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          REMINDER_SLOT: ${{ github.event.schedule == '30 2 * * *' && 'morning' || github.event.schedule == '30 8 * * *' && 'focus' || 'evening' }}
